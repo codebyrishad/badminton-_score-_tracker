@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Matches | Badminton Score Tracker{% endblock %}
+{% block page_title %}{% if user.is_player %}My Match History{% else %}Match History{% endif %}{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="panel-heading">
+        <form class="filter-bar" method="get">
+            <input class="form-control" type="date" name="date" value="{{ request.GET.date }}">
+            {% if user.is_app_admin %}
+            <select class="form-select" name="player">
+                <option value="">Any player</option>
+                {% for player in players %}<option value="{{ player.id }}" {% if request.GET.player == player.id|stringformat:"s" %}selected{% endif %}>{{ player.display_name }}</option>{% endfor %}
+            </select>
+            <select class="form-select" name="winner">
+                <option value="">Any winner</option>
+                {% for player in players %}<option value="{{ player.id }}" {% if request.GET.winner == player.id|stringformat:"s" %}selected{% endif %}>{{ player.display_name }}</option>{% endfor %}
+            </select>
+            {% endif %}
+            <button class="btn btn-outline-primary" type="submit">Filter</button>
+        </form>
+        {% if user.is_app_admin %}<a href="{% url 'match-add' %}" class="btn btn-primary">Add Match</a>{% endif %}
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Date</th><th>Type</th><th>Match</th><th>Score</th><th>Winner</th><th></th></tr></thead>
+            <tbody>
+                {% for match in matches %}
+                <tr>
+                    <td>{{ match.played_at|date:"M d, Y H:i" }}</td>
+                    <td>{{ match.get_match_type_display }}</td>
+                    <td><a href="{% url 'match-detail' match.pk %}">{{ match.team_one_name }} vs {{ match.team_two_name }}</a></td>
+                    <td>{{ match.player1_score }} - {{ match.player2_score }}</td>
+                    <td>{{ match.winner.display_name }}</td>
+                    <td class="text-end">
+                        {% if user.is_app_admin %}
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'match-edit' match.pk %}">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger" href="{% url 'match-delete' match.pk %}">Delete</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-secondary">No matches found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Server Error | Badminton Score Tracker{% endblock %}
+{% block content %}
+<section class="error-page">
+    <h1>500</h1>
+    <p>The server could not complete the request.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Back to Dashboard</a>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard | Badminton Score Tracker{% endblock %}
+{% block page_title %}Leaderboard{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="period-tabs">
+        <a class="btn {% if period == 'daily' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'leaderboard' 'daily' %}">Daily</a>
+        <a class="btn {% if period == 'weekly' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'leaderboard' 'weekly' %}">Weekly</a>
+        <a class="btn {% if period == 'monthly' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'leaderboard' 'monthly' %}">Monthly</a>
+        <a class="btn {% if period == 'all' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'leaderboard' 'all' %}">All Time</a>
+    </div>
+    <div class="table-responsive mt-3">
+        <table class="table align-middle">
+            <thead><tr><th>Rank</th><th>Name</th><th>Wins</th><th>Losses</th><th>Matches</th></tr></thead>
+            <tbody>
+                {% for row in leaderboard %}
+                <tr>
+                    <td>#{{ row.rank }}</td>
+                    <td>{{ row.player.display_name }}</td>
+                    <td>{{ row.wins }}</td>
+                    <td>{{ row.losses }}</td>
+                    <td>{{ row.matches }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-secondary">No leaderboard data yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

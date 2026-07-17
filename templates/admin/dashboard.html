@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Badminton Score Tracker{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="stat-grid">
+    <article class="metric-card"><span>Total Players</span><strong>{{ total_players }}</strong></article>
+    <article class="metric-card"><span>Total Matches</span><strong>{{ total_matches }}</strong></article>
+    <article class="metric-card"><span>Matches Today</span><strong>{{ matches_today }}</strong></article>
+    <article class="metric-card"><span>Active Players</span><strong>{{ active_players }}</strong></article>
+    <article class="metric-card"><span>Total Wins Today</span><strong>{{ wins_today }}</strong></article>
+</section>
+
+<section class="dashboard-grid mt-4">
+    <article class="panel span-2">
+        <div class="panel-heading"><h2>Matches per Day</h2></div>
+        <canvas id="matchesPerDayChart" height="110"></canvas>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><h2>Top 5 Players</h2></div>
+        <canvas id="topPlayersChart" height="220"></canvas>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><h2>Monthly Matches</h2></div>
+        <canvas id="monthlyChart" height="220"></canvas>
+    </article>
+    <article class="panel span-2">
+        <div class="panel-heading">
+            <h2>Recent Matches</h2>
+            <a href="{% url 'match-add' %}" class="btn btn-sm btn-primary">Add Match</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Date</th><th>Match</th><th>Score</th><th>Winner</th></tr></thead>
+                <tbody>
+                    {% for match in recent_matches %}
+                    <tr>
+                        <td>{{ match.played_at|date:"M d, Y H:i" }}</td>
+                        <td><a href="{% url 'match-detail' match.pk %}">{{ match.team_one_name }} vs {{ match.team_two_name }}</a></td>
+                        <td>{{ match.player1_score }} - {{ match.player2_score }}</td>
+                        <td>{{ match.winner.display_name }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-secondary">No matches recorded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><h2>Top Players Leaderboard</h2></div>
+        <ol class="leader-list">
+            {% for row in leaderboard %}
+            <li><span>{{ row.rank }}. {{ row.player.display_name }}</span><strong>{{ row.wins }} wins</strong></li>
+            {% empty %}
+            <li class="text-secondary">No players ranked yet.</li>
+            {% endfor %}
+        </ol>
+    </article>
+</section>
+
+{{ matches_per_day_labels|json_script:"matches-day-labels" }}
+{{ matches_per_day_values|json_script:"matches-day-values" }}
+{{ top_player_labels|json_script:"top-player-labels" }}
+{{ top_player_values|json_script:"top-player-values" }}
+{{ monthly_labels|json_script:"monthly-labels" }}
+{{ monthly_values|json_script:"monthly-values" }}
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    drawLineChart("matchesPerDayChart", readJSON("matches-day-labels"), readJSON("matches-day-values"), "Matches");
+    drawBarChart("topPlayersChart", readJSON("top-player-labels"), readJSON("top-player-values"), "Wins");
+    drawBarChart("monthlyChart", readJSON("monthly-labels"), readJSON("monthly-values"), "Matches");
+});
+</script>
+{% endblock %}

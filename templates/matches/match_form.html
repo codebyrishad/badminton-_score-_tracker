@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if match %}Edit Match{% else %}Add Match{% endif %} | Badminton Score Tracker{% endblock %}
+{% block page_title %}{% if match %}Edit Match{% else %}Add Match{% endif %}{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "partials/form_errors.html" %}
+        <div class="row g-3">
+            <div class="col-md-4">{{ form.match_type.label_tag }}{{ form.match_type }}{{ form.match_type.errors }}</div>
+            <div class="col-md-4">{{ form.played_at.label_tag }}{{ form.played_at }}{{ form.played_at.errors }}</div>
+            <div class="col-md-4">{{ form.player1_score.label_tag }}{{ form.player1_score }}{{ form.player1_score.errors }}</div>
+            <div class="col-md-4">{{ form.player1.label_tag }}{{ form.player1 }}{{ form.player1.errors }}</div>
+            <div class="col-md-4 doubles-field">{{ form.player1_partner.label_tag }}{{ form.player1_partner }}{{ form.player1_partner.errors }}</div>
+            <div class="col-md-4">{{ form.player2_score.label_tag }}{{ form.player2_score }}{{ form.player2_score.errors }}</div>
+            <div class="col-md-4">{{ form.player2.label_tag }}{{ form.player2 }}{{ form.player2.errors }}</div>
+            <div class="col-md-4 doubles-field">{{ form.player2_partner.label_tag }}{{ form.player2_partner }}{{ form.player2_partner.errors }}</div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-outline-secondary" href="{% url 'match-list' %}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save Match</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

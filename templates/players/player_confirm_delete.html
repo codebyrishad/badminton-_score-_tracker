@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete Player | Badminton Score Tracker{% endblock %}
+{% block page_title %}Delete Player{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <h2 class="h4">Delete {{ object.display_name }}?</h2>
+    <p class="text-secondary">This removes the player profile and their user account. Existing matches will also be removed by database cascade rules.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a class="btn btn-outline-secondary" href="{% url 'player-list' %}">Cancel</a>
+            <button class="btn btn-danger" type="submit">Delete Player</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

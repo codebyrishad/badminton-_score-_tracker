@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete Match | Badminton Score Tracker{% endblock %}
+{% block page_title %}Delete Match{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <h2 class="h4">Delete this match?</h2>
+    <p class="text-secondary">{{ object.team_one_name }} vs {{ object.team_two_name }} on {{ object.played_at|date:"M d, Y" }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a class="btn btn-outline-secondary" href="{% url 'match-list' %}">Cancel</a>
+            <button class="btn btn-danger" type="submit">Delete Match</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ player.display_name }} | Badminton Score Tracker{% endblock %}
+{% block page_title %}Player Details{% endblock %}
+{% block content %}
+<section class="profile-hero">
+    <div>
+        <h2>{{ player.display_name }}</h2>
+        <p class="text-secondary mb-0">{{ player.user.email }}</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{% url 'player-edit' player.pk %}">Edit Player</a>
+</section>
+<section class="stat-grid mt-4">
+    <article class="metric-card"><span>Matches</span><strong>{{ stats.total_matches }}</strong></article>
+    <article class="metric-card"><span>Wins</span><strong>{{ stats.total_wins }}</strong></article>
+    <article class="metric-card"><span>Losses</span><strong>{{ stats.total_losses }}</strong></article>
+    <article class="metric-card"><span>Win Rate</span><strong>{{ stats.win_percentage }}%</strong></article>
+</section>
+{% endblock %}

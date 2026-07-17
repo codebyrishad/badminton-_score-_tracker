@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Player Dashboard | Badminton Score Tracker{% endblock %}
+{% block page_title %}Player Dashboard{% endblock %}
+{% block content %}
+<section class="profile-hero">
+    <div>
+        <p class="eyebrow mb-1">Current Rank #{{ stats.current_rank }}</p>
+        <h2>{{ player.display_name }}</h2>
+        <p class="mb-0 text-secondary">{{ player.user.email }}</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'my-match-history' %}">View History</a>
+</section>
+
+<section class="stat-grid mt-4">
+    <article class="metric-card"><span>Total Matches</span><strong>{{ stats.total_matches }}</strong></article>
+    <article class="metric-card"><span>Total Wins</span><strong>{{ stats.total_wins }}</strong></article>
+    <article class="metric-card"><span>Total Losses</span><strong>{{ stats.total_losses }}</strong></article>
+    <article class="metric-card"><span>Win Percentage</span><strong>{{ stats.win_percentage }}%</strong></article>
+    <article class="metric-card"><span>Current Streak</span><strong>{{ stats.current_streak }}</strong></article>
+    <article class="metric-card"><span>Longest Streak</span><strong>{{ stats.longest_streak }}</strong></article>
+</section>
+
+<section class="dashboard-grid mt-4">
+    <article class="panel">
+        <div class="panel-heading"><h2>Daily Statistics</h2></div>
+        <div class="split-stat"><span>Matches</span><strong>{{ stats.daily_matches }}</strong></div>
+        <div class="split-stat"><span>Wins</span><strong>{{ stats.daily_wins }}</strong></div>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><h2>Monthly Statistics</h2></div>
+        <div class="split-stat"><span>Matches</span><strong>{{ stats.monthly_matches }}</strong></div>
+        <div class="split-stat"><span>Wins</span><strong>{{ stats.monthly_wins }}</strong></div>
+    </article>
+    <article class="panel span-2">
+        <div class="panel-heading"><h2>Last 5 Matches</h2></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Date</th><th>Match</th><th>Score</th><th>Result</th></tr></thead>
+                <tbody>
+                    {% for match in stats.last_matches %}
+                    <tr>
+                        <td>{{ match.played_at|date:"M d, Y" }}</td>
+                        <td>{{ match.team_one_name }} vs {{ match.team_two_name }}</td>
+                        <td>{{ match.player1_score }} - {{ match.player2_score }}</td>
+                        <td>
+                            {% if match.winner_id == player.id %}
+                                <span class="badge text-bg-success">Win</span>
+                            {% else %}
+                                <span class="badge text-bg-danger">Loss</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-secondary">No matches yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

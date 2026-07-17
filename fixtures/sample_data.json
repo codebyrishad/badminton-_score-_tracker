@@ -1,0 +1,280 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$Jnw3A5pEYs23a3PfjmTTap$+bO982d441cvwsWLD7H02HOAuVZ9uY44gm/2LvytEx0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "arjun",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-16T04:46:33.393Z",
+    "email": "arjun@example.com",
+    "role": "PLAYER",
+    "created_at": "2026-07-16T04:46:34.136Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$h9Vp6HvNuGreV66DOnXDLX$j14mo/aIrzY7eh6FypC059k6+qV706GTfYzUQd6Ay78=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "maya",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-16T04:46:34.156Z",
+    "email": "maya@example.com",
+    "role": "PLAYER",
+    "created_at": "2026-07-16T04:46:34.920Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$u8xrED2SkP1zzdiI4SKyaH$l1KF2iMy2cuvLyvhQNGn3YRlF34vViUl1biL2nOMGJQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dev",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-16T04:46:34.936Z",
+    "email": "dev@example.com",
+    "role": "PLAYER",
+    "created_at": "2026-07-16T04:46:35.430Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$W9oGjwY8F6AG2JTKg6z14m$pE2gOsucM8VUX2cvERq00s8zS3NcYF4nx83ofIlIbXI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "leah",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-16T04:46:35.447Z",
+    "email": "leah@example.com",
+    "role": "PLAYER",
+    "created_at": "2026-07-16T04:46:35.930Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$J6njcrFCDRtADusf7fmte2$JvLd19bb22nSv2ophpsGrS/z86dcVDNk/Wm1BUD88CI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sam",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-16T04:46:35.948Z",
+    "email": "sam@example.com",
+    "role": "PLAYER",
+    "created_at": "2026-07-16T04:46:36.608Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "players.player",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "nickname": "Arjun",
+    "profile_image": "",
+    "joined_date": "2026-07-16"
+  }
+},
+{
+  "model": "players.player",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "nickname": "Maya",
+    "profile_image": "",
+    "joined_date": "2026-07-16"
+  }
+},
+{
+  "model": "players.player",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "nickname": "Dev",
+    "profile_image": "",
+    "joined_date": "2026-07-16"
+  }
+},
+{
+  "model": "players.player",
+  "pk": 4,
+  "fields": {
+    "user": 4,
+    "nickname": "Leah",
+    "profile_image": "",
+    "joined_date": "2026-07-16"
+  }
+},
+{
+  "model": "players.player",
+  "pk": 5,
+  "fields": {
+    "user": 5,
+    "nickname": "Sam",
+    "profile_image": "",
+    "joined_date": "2026-07-16"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 1,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 1,
+    "player2": 2,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 19,
+    "player2_score": 21,
+    "winner": 2,
+    "played_at": "2026-07-16T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.625Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 2,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 1,
+    "player2": 3,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 21,
+    "player2_score": 15,
+    "winner": 1,
+    "played_at": "2026-07-15T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.635Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 3,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 2,
+    "player2": 3,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 21,
+    "player2_score": 17,
+    "winner": 2,
+    "played_at": "2026-07-14T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.643Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 4,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 4,
+    "player2": 5,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 22,
+    "player2_score": 20,
+    "winner": 4,
+    "played_at": "2026-07-13T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.651Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 5,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 1,
+    "player2": 4,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 18,
+    "player2_score": 21,
+    "winner": 4,
+    "played_at": "2026-07-11T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.659Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 6,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 5,
+    "player2": 3,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 21,
+    "player2_score": 16,
+    "winner": 5,
+    "played_at": "2026-07-09T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.669Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 7,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 2,
+    "player2": 4,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 14,
+    "player2_score": 21,
+    "winner": 4,
+    "played_at": "2026-07-07T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.677Z"
+  }
+},
+{
+  "model": "matches.match",
+  "pk": 8,
+  "fields": {
+    "match_type": "SINGLES",
+    "player1": 1,
+    "player2": 5,
+    "player1_partner": null,
+    "player2_partner": null,
+    "player1_score": 21,
+    "player2_score": 12,
+    "winner": 1,
+    "played_at": "2026-07-04T04:46:36.621Z",
+    "created_at": "2026-07-16T04:46:36.685Z"
+  }
+}
+]

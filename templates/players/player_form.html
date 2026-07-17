@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if player %}Edit Player{% else %}Add Player{% endif %} | Badminton Score Tracker{% endblock %}
+{% block page_title %}{% if player %}Edit Player{% else %}Add Player{% endif %}{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include "partials/form_errors.html" %}
+        <div class="row g-3">
+            <div class="col-md-6">{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}</div>
+            <div class="col-md-6">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+            <div class="col-md-6">{{ form.password.label_tag }}{{ form.password }}<div class="form-text">{{ form.password.help_text }}</div>{{ form.password.errors }}</div>
+            <div class="col-md-6">{{ form.nickname.label_tag }}{{ form.nickname }}{{ form.nickname.errors }}</div>
+            <div class="col-md-6">{{ form.profile_image.label_tag }}{{ form.profile_image }}{{ form.profile_image.errors }}</div>
+            <div class="col-md-6 d-flex align-items-end"><div class="form-check">{{ form.is_active }} <label class="form-check-label" for="{{ form.is_active.id_for_label }}">Active player</label></div></div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-outline-secondary" href="{% url 'player-list' %}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save Player</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

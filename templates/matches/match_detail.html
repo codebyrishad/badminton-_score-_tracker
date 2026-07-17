@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Match Details | Badminton Score Tracker{% endblock %}
+{% block page_title %}Match Details{% endblock %}
+{% block content %}
+<section class="panel match-detail">
+    <p class="eyebrow">{{ match.played_at|date:"M d, Y H:i" }} · {{ match.get_match_type_display }}</p>
+    <div class="scoreboard">
+        <div><h2>{{ match.team_one_name }}</h2><strong>{{ match.player1_score }}</strong></div>
+        <span>vs</span>
+        <div><h2>{{ match.team_two_name }}</h2><strong>{{ match.player2_score }}</strong></div>
+    </div>
+    <p class="winner-line">Winner: <strong>{{ match.winner.display_name }}</strong></p>
+    {% if user.is_app_admin %}
+    <div class="form-actions">
+        <a class="btn btn-outline-primary" href="{% url 'match-edit' match.pk %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'match-delete' match.pk %}">Delete</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Profile | Badminton Score Tracker{% endblock %}
+{% block page_title %}Profile{% endblock %}
+{% block content %}
+<section class="profile-hero">
+    {% if player.profile_image %}
+        <img class="avatar-lg" src="{{ player.profile_image.url }}" alt="{{ player.display_name }}">
+    {% else %}
+        <div class="avatar-lg avatar-placeholder">{{ player.display_name|slice:":1" }}</div>
+    {% endif %}
+    <div>
+        <h2>{{ player.display_name }}</h2>
+        <p class="text-secondary mb-1">{{ player.user.email }}</p>
+        <p class="mb-0">Joined {{ player.joined_date|date:"M d, Y" }}</p>
+    </div>
+</section>
+<section class="stat-grid mt-4">
+    <article class="metric-card"><span>Rank</span><strong>#{{ stats.current_rank }}</strong></article>
+    <article class="metric-card"><span>Wins</span><strong>{{ stats.total_wins }}</strong></article>
+    <article class="metric-card"><span>Losses</span><strong>{{ stats.total_losses }}</strong></article>
+    <article class="metric-card"><span>Win Rate</span><strong>{{ stats.win_percentage }}%</strong></article>
+</section>
+{% endblock %}
